@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فونتینو | هدر سایت</title>
+  <style>
+    @font-face {
+      font-family: "Yekan";
+      src: url("assets/fonts/Yekan.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Yekan", Tahoma, Arial, sans-serif;
+      background: #080b18;
+      color: #fff;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(132, 92, 255, 0.34), transparent 24rem),
+        radial-gradient(circle at 84% 14%, rgba(0, 213, 255, 0.24), transparent 26rem),
+        radial-gradient(circle at 62% 96%, rgba(255, 61, 184, 0.17), transparent 28rem),
+        linear-gradient(135deg, #070a18 0%, #0c0e22 45%, #13092b 100%);
+      background-size: 125% 125%;
+      animation: bgMove 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% {
+        background-position: 0% 0%;
+      }
+      100% {
+        background-position: 100% 42%;
+      }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: linear-gradient(to bottom, black, transparent 95%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -18%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+      background:
+        radial-gradient(circle at 20% 24%, rgba(132, 92, 255, 0.30), transparent 22rem),
+        radial-gradient(circle at 82% 16%, rgba(0, 213, 255, 0.22), transparent 24rem),
+        radial-gradient(circle at 60% 82%, rgba(255, 61, 184, 0.19), transparent 27rem),
+        radial-gradient(circle at 38% 70%, rgba(32, 245, 200, 0.10), transparent 22rem);
+      filter: blur(6px) saturate(1.15);
+      animation: glowPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+        opacity: 0.48;
+        filter: blur(8px) saturate(1);
+      }
+      100% {
+        transform: scale(1.08) translate3d(-2.5%, 2%, 0);
+        opacity: 0.82;
+        filter: blur(5px) saturate(1.45);
+      }
+    }
+
+    .page {
+      width: min(1440px, calc(100% - 48px));
+      margin: 0 auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-header {
+      height: 88px;
+      border-radius: 30px;
+      padding: 0 52px 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.085);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(132, 92, 255, 0.16);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 25px;
+      border: 1px solid rgba(132, 92, 255, 0.16);
+      pointer-events: none;
+    }
+
+    .site-header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 7%;
+      width: 86%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .right-side,
+    .left-side,
+    .nav,
+    .action-btn {
+      display: flex;
+      align-items: center;
+    }
+
+    .right-side {
+      gap: 54px;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      font-size: 34px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.98);
+      text-decoration: none;
+      letter-spacing: -1px;
+      white-space: nowrap;
+      text-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+    }
+
+    .nav {
+      gap: 42px;
+      height: 100%;
+    }
+
+    .nav a {
+      color: rgba(221, 227, 255, 0.78);
+      text-decoration: none;
+      font-size: 21px;
+      line-height: 1;
+      white-space: nowrap;
+      transition: 180ms ease;
+    }
+
+    .nav a:first-child {
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 18px rgba(32, 245, 200, 0.24);
+    }
+
+    .left-side {
+      gap: 20px;
+      direction: ltr;
+      position: relative;
+      z-index: 2;
+    }
+
+    .action-btn {
+      height: 50px;
+      border-radius: 22px;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 20px;
+      line-height: 1;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      transition: 180ms ease;
+    }
+
+    .signup-btn {
+      width: 116px;
+      color: #fff;
+      background: linear-gradient(100deg, #845cff 0%, #20f5c8 110%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 34px rgba(132, 92, 255, 0.22);
+    }
+
+    .cart-btn {
+      width: 148px;
+      gap: 10px;
+      direction: rtl;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .cart-icon {
+      width: 25px;
+      height: 25px;
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .cart-icon svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -11px;
+      right: -10px;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: #ff3db8;
+      color: #fff;
+      font-size: 11px;
+      line-height: 17px;
+      text-align: center;
+      box-shadow: 0 0 18px rgba(255, 61, 184, 0.55);
+    }
+
+    .caption {
+      margin: 24px 8px 0;
+      color: rgba(220, 225, 255, 0.48);
+      font-size: 18px;
+    }
+
+    @media (max-width: 1050px) {
+      .page {
+        width: min(94%, 900px);
+      }
+
+      .site-header {
+        height: auto;
+        min-height: 88px;
+        padding: 28px;
+        flex-direction: column;
+        gap: 26px;
+      }
+
+      .right-side {
+        width: 100%;
+        justify-content: center;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 26px 36px;
+      }
+
+      .left-side {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <div class="right-side">
+        <a href="#" class="brand">فونتینو</a>
+
+        <nav class="nav" aria-label="منوی اصلی">
+          <a href="#">خانه</a>
+          <a href="#">تاریخچه جست‌وجو</a>
+          <a href="#">فونت محبوب</a>
+          <a href="#">درباره ما</a>
+        </nav>
+      </div>
+
+      <div class="left-side">
+        <a href="#" class="action-btn signup-btn">ثبت نام</a>
+
+        <a href="#" class="action-btn cart-btn">
+          <span class="cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6H8L11 21H25L28 10H10" stroke="rgba(255,255,255,.9)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 14H26" stroke="rgba(255,255,255,.65)" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="13" cy="25" r="2.4" fill="#20F5C8"/>
+              <circle cx="24" cy="25" r="2.4" fill="#20F5C8"/>
+            </svg>
+            <span class="cart-badge">0</span>
+          </span>
+          <span>سبد خرید</span>
+        </a>
+      </div>
+    </header>
+
+    <p class="caption">نمایش اولیه هدر فونتینو در وب</p>
+  </main>
+</body>
+</html>
